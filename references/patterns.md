@@ -71,3 +71,21 @@ Real fixes, with numbers replaced:
 | a bust on these firms could be deep | the model predicts a deep recession only when the firms hold almost no cash, and the outcomes at two cash ratios | speculation replaced by the results |
 | the first model to ... | to our knowledge, no model combines ... | a novelty claim the authors can defend |
 | a result stated flatly | the result, with "conditional on the monetary policy rule" | the result holds under a condition; name it |
+
+
+## Structure that reads as machine-written
+
+Real edits from a later pass on the same paper, after the authors rejected a version with labelled paragraphs. Content is paraphrased; numbers are omitted.
+
+**Run-in titles and labelled paragraphs.**
+- `\paragraph{Limits.} We give no probability for the scenario. The shock is assumed, ...` became "The main limitation of the paper is that the shock is assumed. The model does not explain why lenders would ..."
+- `\paragraph{Results.} \emph{False news alone is a correction.} In the full model, news that proves false ...` became "False news on its own does not cause a recession in the model. When the news proves wrong but credit supply does not change, investment falls back, but GDP ..."
+- `\paragraph{The mechanism.} ... First, ... Second, ... Third, ...` became one paragraph that tells the mechanism in the order in which things happen: "The mechanism runs through the balance sheets of the borrowing firms. Good news about ... raises the price of the capital that firms pledge as collateral, and lenders ease ..."
+- `\paragraph{Roadmap.}` became "The remainder of the paper is organized as follows."
+
+**Bulleted features.** A model section that listed sticky prices, banks with equity, islands and deposit insurance as bullets with italic labels became two paragraphs of sentences, each feature introduced by what it does ("Each bank lends to the firms of one island, and part of firms' risk is common within the island.").
+
+**Inventories and drumrolls.**
+- "three measures tell more than aggregate corporate cash: a, ...; b; and c, ..." became three sentences, each with its reason.
+- "Steps 2 to 4 can be read off three equations. The first is the borrowing limit ... The second is the net flow of credit ... The third is the default threshold." became "An entrepreneur that owns capital k and owes b faces the borrowing limit (1) ... When the limit binds, the net flow of credit is (2) ... An entrepreneur defaults when an idiosyncratic shock falls below the threshold (3)."
+- "Three results carry into the full model. First, ... Second, ... Third, ..." became four plain sentences, one per result.

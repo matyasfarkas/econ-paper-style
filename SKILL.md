@@ -25,10 +25,29 @@ If the user gives a writing sample, such as an earlier draft in the target voice
 ## Structure
 
 - **Abstract.** Short: about 80 words, never more than 120, no citations. Give the question, the method or mechanism in one sentence, and one or two main magnitudes. Cut everything else; detail belongs in the introduction.
-- **Introduction.** Open with facts or a short quotation from a primary source, then the question and the answer in one contribution sentence. Follow with the model in a paragraph, then the results as short paragraphs that each open with an italic label (`\emph{Monetary policy.}`), then policy, the related literature told as a story, and a roadmap that is specific to the paper. Keep the introduction qualitative; numbers belong in the abstract and the results sections. (The econ-write guide puts magnitudes in the introduction; this skill keeps them out.)
+- **Introduction.** Continuous prose. Open with a question or with facts from a primary source, then give the answer in one contribution sentence. One paragraph tells the mechanism as a story, in the order in which things happen. Each result gets its own paragraph whose first sentence states the result itself ("False news on its own does not cause a recession in the model."). Then policy, the related literature told as a story, what the paper does not claim, and a roadmap that begins "The remainder of the paper is organized as follows." Keep the introduction qualitative; numbers belong in the abstract and the results sections. (The econ-write guide puts magnitudes in the introduction; this skill keeps them out.)
 - **Thesis.** State it in one contribution sentence. The abstract and the introduction may share it word for word; the conclusion restates it in new words. Do not add an "Our contribution" paragraph that repeats it, and state the mechanism at most once per section.
-- **Conclusion.** Under one page. Restate the result in new words, give the implications, and state the limitations flatly, each with a concrete extension and a citation where one exists. It does not echo the abstract.
+- **Conclusion.** Under one page of prose paragraphs. Restate the result in new words, give the implications, and weave the limitations into the argument, each with a concrete extension and a citation where one exists. No run-in headings ("Limits.", "Extensions.", "Policy."), no lists. It does not echo the abstract.
 - **Less is more.** The main text carries only the ingredients that deliver the one message. Side results, extra episodes, robustness and benchmark detail go to appendices. One clear exhibit is better than several partial ones.
+
+## Hard bans: structural AI tells
+
+These make a paper read as machine-written whatever the wording. They are banned in the abstract, the main text and the conclusion, and the checks below must return nothing before any text goes back to the user. They were added after a draft that was clean sentence by sentence still came back with labelled result paragraphs and a conclusion split into run-in headings.
+
+- **Run-in paragraph titles.** No `\paragraph{...}`, no paragraph that opens with an italic or bold label (`\emph{Results.}`, `\textbf{Policy.}`), no "Mechanism:" or "Results:" lead-ins. The first sentence of a paragraph does the work of a title by stating its content.
+- **Lists in running text.** No `itemize`, `enumerate` or `description` in the main sections. Turn each list into sentences. "First, ... Second, ..." inside one prose paragraph is acceptable when the items are steps of an argument.
+- **Inventories.** No colon followed by items separated by semicolons ("three measures matter: a; b; and c"). Give each item its own sentence, or keep the two that matter.
+- **Drumrolls.** No "We add three things. The first is ... The second is ...", no "Two results stand out", no "The answer has three parts".
+- **Signposting labels inside the text.** No "Result 1", "Takeaway", "Key insight", "Bottom line", "In a nutshell".
+
+Mechanical checks (run from the paper folder, on the main-text section files; adjust the glob):
+```
+grep -nE '\\paragraph\{|^\\(emph|textbf|textit)\{[^}]*[.:]\}' sec_*.tex          # run-in titles
+grep -nE '\\begin\{(itemize|enumerate|description)\}' sec_*.tex                    # lists
+grep -nE ':[^:%.]{5,150};[^:%.]{5,150}; and ' sec_*.tex                            # colon inventories
+grep -niE '(the (first|second|third) is |two (results|things|features) |three (results|things|features) |takeaway|key insight|bottom line)' sec_*.tex
+```
+Any hit is rewritten as prose before the text is handed back. Table and figure notes (`\emph{Notes:}`) are exempt.
 
 ## Words
 
@@ -43,7 +62,7 @@ If the user gives a writing sample, such as an earlier draft in the target voice
 
 1. Read the whole document before changing anything: main text, appendices and table and figure notes. Structural repetition only shows across sections.
 2. Mark and remove the patterns in `references/patterns.md`, strongest first. Keep every fact, number and citation; a rewrite that drops a claim is an error.
-3. Run the mechanical checks from the paper folder (quote the globs; zsh expands them otherwise). Adjust the section file pattern to the paper's layout:
+3. Run the hard-ban checks above and the mechanical checks below from the paper folder (quote the globs; zsh expands them otherwise). Adjust the section file pattern to the paper's layout:
    ```
    grep -rnE --include='*.tex' -- '^[^%]*(---|—)' .   # em dashes outside comments: must return nothing
    grep -rniE '\b(additionally|crucial(ly)?|delve|pivotal|underscore[sd]?|showcas\w*|tapestry|testament|landscape|intricate|interplay|vibrant|meticulous|garner|bolster\w*|importantly|notably)\b' --include='*.tex' .

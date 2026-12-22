@@ -12,7 +12,7 @@ Then ask Claude Code for a style pass on a draft, or type `/econ-paper-style`.
 
 ## Files
 
-- `SKILL.md`: the rules (claims, structure, words) and the steps of a style pass.
+- `SKILL.md`: the rules (claims, structure, hard bans on structural AI tells, words) and the steps of a style pass, with grep checks.
 - `references/patterns.md`: the patterns to remove, with before and after examples.
 
 ## Sources
